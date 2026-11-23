@@ -4,8 +4,8 @@ Este arquivo NAO altera o Comparador.py: ele apenas reutiliza as funcoes, as
 listas e os dados que ja existem la (validacao, calculos, ofertas, taxas, K).
 
 # [IA] Layout e codigo gerados com auxilio de IA a partir das telas do Figma;
-#      o grupo deve revisar e preencher os comentarios "# Autor:" abaixo.
-# Autor: (preencher com o integrante responsavel)
+#     
+# Autor(es) responsáveis pela revisão: Eduardo Soares, Josué Gabriel e Pedro Vitor
 
 Como usar
 ---------
