@@ -821,51 +821,51 @@ def executar_testes_integracao():
     """Executa 12 grupos de testes sobre entrada, calculos e simulacao."""
     # 01 - K atual.
     assert calcular_parametros_k(K) == ((K % 5) + 1, (K % 6) + 6)
-    print("Teste 01/12 aprovado: parametros do K atual.")
+    print("Teste 01/15 aprovado: parametros do K atual.")
 
     # 02 - Outros valores de K.
     assert calcular_parametros_k(0) == (1, 6)
     assert calcular_parametros_k(5) == (1, 11)
-    print("Teste 02/12 aprovado: outros valores de K.")
+    print("Teste 02/15 aprovado: outros valores de K.")
 
     # 03 - Validacao do K.
     assert _esperar_value_error(calcular_parametros_k, -1)
     assert _esperar_value_error(calcular_parametros_k, 2.5)
     assert _esperar_value_error(calcular_parametros_k, True)
-    print("Teste 03/12 aprovado: validacao do K.")
+    print("Teste 03/15 aprovado: validacao do K.")
 
     # 04 - Quantidade e identificacao dos meses.
     historico = simular_juros_compostos(1000.00, 1.0, 10)
     assert len(historico) == 10
     assert historico[0]["mes"] == 1 and historico[-1]["mes"] == 10
-    print("Teste 04/12 aprovado: quantidade de meses gerados.")
+    print("Teste 04/15 aprovado: quantidade de meses gerados.")
 
     # 05 - Primeiro mes.
     assert historico[0]["saldo"] == 1010.00
     assert historico[0]["juros_mes"] == 10.00
-    print("Teste 05/12 aprovado: saldo do primeiro mes.")
+    print("Teste 05/15 aprovado: saldo do primeiro mes.")
 
     # 06 - Segundo mes.
     assert historico[1]["saldo"] == 1020.10
     assert historico[1]["juros_mes"] == 10.10
-    print("Teste 06/12 aprovado: juros sobre o saldo atualizado.")
+    print("Teste 06/15 aprovado: juros sobre o saldo atualizado.")
 
     # 07 - Terceiro mes e juros acumulados.
     assert historico[2]["saldo"] == 1030.30
     assert historico[2]["juros_mes"] == 10.20
     assert historico[2]["juros_acumulados"] == 30.30
-    print("Teste 07/12 aprovado: terceiro mes e juros acumulados.")
+    print("Teste 07/15 aprovado: terceiro mes e juros acumulados.")
 
     # 08 - Montante final.
     assert historico[-1]["saldo"] == 1104.62
     assert historico[-1]["juros_acumulados"] == 104.62
-    print("Teste 08/12 aprovado: montante final em dez meses.")
+    print("Teste 08/15 aprovado: montante final em dez meses.")
 
     # 09 - Taxa zero.
     sem_juros = simular_juros_compostos(750.00, 0.0, 4)
     assert len(sem_juros) == 4
     assert all(item["saldo"] == 750.00 for item in sem_juros)
-    print("Teste 09/12 aprovado: simulacao com taxa zero.")
+    print("Teste 09/15 aprovado: simulacao com taxa zero.")
 
     # 10 - Valores invalidos da simulacao.
     assert _esperar_value_error(simular_juros_compostos, 0, 1, 10)
@@ -873,7 +873,7 @@ def executar_testes_integracao():
     assert _esperar_value_error(simular_juros_compostos, 1000, 1, 0)
     assert _esperar_value_error(simular_juros_compostos, float("nan"), 1, 10)
     assert _esperar_value_error(simular_juros_compostos, 1000, float("inf"), 10)
-    print("Teste 10/12 aprovado: validacao dos dados da simulacao.")
+    print("Teste 10/15 aprovado: validacao dos dados da simulacao.")
 
     # 11 - Integracao de cadastro e comparacao (schema unico).
     oferta = OFERTAS_IPHONE[0]
@@ -885,7 +885,7 @@ def executar_testes_integracao():
     assert achar_mais_cara(OFERTAS_IPHONE) == [OFERTAS_IPHONE[1]]
     assert achar_mais_barata([]) == [] and achar_mais_cara([]) == []
     assert converter_valor_numerico("R$ 6.767,50") == 6767.50
-    print("Teste 11/12 aprovado: schema unico, leitura e comparacao de ofertas.")
+    print("Teste 11/15 aprovado: schema unico, leitura e comparacao de ofertas.")
 
     # 12 - Integracao dos calculos financeiros com bancos e plataformas.
     assert obter_media_taxa_banco("Itaú") == 9.91
@@ -897,10 +897,42 @@ def executar_testes_integracao():
     assert simulacao["taxa_banco"] == 9.91
     assert aproximado(simulacao["desconto_medio"], 17.3333333333)
     assert len(simular_faixa_parcelas("Amazon", "Itaú", 3000.00, 300.00, 12)) == 12
-    print("Teste 12/12 aprovado: integracao de juros, banco e plataforma.")
+    print("Teste 12/15 aprovado: integracao de juros, banco e plataforma.")
 
-    print("\nResultado: 12 de 12 grupos de testes aprovados.")
 
+    
+    
+    # 13 - Oferta sem juros (total a prazo igual ao preco a vista).
+    oferta_sem_juros = criar_oferta("Loja Teste", "Produto Teste", 1000.00, 10, 100.00)
+    assert calcular_total_prazo(oferta_sem_juros) == 1000.00
+    assert calcular_juros(oferta_sem_juros) == (0.0, 0.0)
+    print("Teste 13/15 aprovado: oferta sem juros.")
+
+    # 14 - Parcelas zero ou negativas e valores negativos (entrada invalida).
+    assert _esperar_value_error(
+        validar_oferta, criar_oferta("Loja Teste", "Produto Teste", 1000.00, 0, 100.00))
+    assert _esperar_value_error(
+        validar_oferta, criar_oferta("Loja Teste", "Produto Teste", 1000.00, -3, 100.00))
+    assert _esperar_value_error(
+        validar_oferta, criar_oferta("Loja Teste", "Produto Teste", 1000.00, 10, -5.00))
+    assert _esperar_value_error(
+        validar_oferta, criar_oferta("Loja Teste", "Produto Teste", -1000.00, 10, 100.00))
+    assert _esperar_value_error(
+        calcular_total_prazo, criar_oferta("Loja Teste", "Produto Teste", 1000.00, 0, 100.00))
+    print("Teste 14/15 aprovado: parcelas zero/negativas e valores negativos.")
+
+    # 15 - Duas ofertas com o mesmo total a prazo (empate).
+    oferta_a = criar_oferta("Loja A", "Produto Teste", 1000.00, 5, 220.00)
+    oferta_b = criar_oferta("Loja B", "Produto Teste", 1000.00, 10, 110.00)
+    oferta_c = criar_oferta("Loja C", "Produto Teste", 1000.00, 10, 120.00)
+    assert calcular_total_prazo(oferta_a) == calcular_total_prazo(oferta_b) == 1100.00
+    assert achar_mais_barata([oferta_a, oferta_b]) == [oferta_a, oferta_b]
+    assert achar_mais_cara([oferta_a, oferta_b]) == [oferta_a, oferta_b]
+    assert achar_mais_barata([oferta_a, oferta_b, oferta_c]) == [oferta_a, oferta_b]
+    assert achar_mais_cara([oferta_a, oferta_b, oferta_c]) == [oferta_c]
+    print("Teste 15/15 aprovado: empate entre ofertas com o mesmo total.")
+
+    print("\nResultado: 15 de 15 grupos de testes aprovados.")
 
 def rodar_testes():
     """Mantem o nome de funcao usado no trecho do Integrante 2."""
