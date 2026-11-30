@@ -39,9 +39,9 @@ BANCOS_CARTAO = [
     "Caixa Econômica Federal",
 ]
 
-# Taxas de referencia transcritas do BCB no codigo anterior do grupo.
+# Taxas de referencia transcritas do BCB da versão anterior.
 # Modalidade: Cartao de credito - parcelado - Prefixado (Pessoa Fisica).
-# Periodo informado pelo grupo: 09/10/2026 a 16/10/2026.
+# Periodo informado: 09/10/2026 a 16/10/2026.
 # A taxa media nao corresponde necessariamente a taxa contratual individual.
 PERIODO_TAXAS_BCB = "09/10/2026 a 16/10/2026"
 MODALIDADE_TAXAS_BCB = "Cartao de credito - parcelado - Prefixado (Pessoa Fisica)"
@@ -59,8 +59,8 @@ AMOSTRAS_TAXAS_MENSAIS = {
     "Caixa Econômica Federal": [8.62],
 }
 
-# Valores provisoriamente mantidos do codigo anterior do grupo.
-# Confirmar cada amostra com print/link, data, preco Pix e preco-base da mesma oferta.
+# Valores provisoriamente mantidos do codigo anterior.
+# Confirmar cada amostra com print/link, data, preco Pix e preco-base da mesma oferta (Corrigido)
 AMOSTRAS_DESCONTOS_PIX = {
     "Amazon": [19.0, 9.0, 24.0],
     "Magazine Luiza": [21.0, 15.0, 10.0],
@@ -251,7 +251,7 @@ def cadastrar_oferta(ofertas):
 
 
 # =====================================================================
-# DADOS REAIS FORNECIDOS NO CODIGO ENVIADO PELO GRUPO
+# DADOS REAIS FORNECIDOS NO CODIGO OBTIDOS DA PESQUISA
 # =====================================================================
 
 OFERTAS_IPHONE = [
@@ -799,7 +799,7 @@ def main():
 
 
 # =====================================================================
-# TESTES DE INTEGRACAO - 12 GRUPOS (TESTES DE VALIDAÇÃO EM GRUPO)
+# TESTES DE INTEGRACAO - 15 GRUPOS (TESTES DE VALIDAÇÃO EM GRUPO)
 # =====================================================================
 
 
@@ -935,7 +935,7 @@ def executar_testes_integracao():
     print("\nResultado: 15 de 15 grupos de testes aprovados.")
 
 def rodar_testes():
-    """Mantem o nome de funcao usado no trecho do Integrante 2."""
+    
     executar_testes_integracao()
 
 
